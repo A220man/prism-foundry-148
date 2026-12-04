@@ -1,0 +1,36 @@
+"""Tests for the API endpoints."""
+import sys
+sys.path.insert(0, "/var/lib/alan-portfolio/workspaces/ryan/prism-foundry-148/prism_foundry/backend")
+
+from fastapi.testclient import TestClient
+from main import app
+
+
+def test_root_endpoint():
+    """Test that the root endpoint returns expected response."""
+    client = TestClient(app)
+    response = client.get("/")
+    assert response.status_code == 200
+    data = response.json()
+    assert data == {"message": "Prism Foundry API", "version": "0.1.0"}
+
+
+def test_health_endpoint():
+    """Test that the health endpoint returns healthy status."""
+    client = TestClient(app)
+    response = client.get("/health")
+    assert response.status_code == 200
+    data = response.json()
+    assert data == {"status": "healthy"}
+
+
+def test_graph_endpoint():
+    """Test the /api/graph endpoint."""
+    client = TestClient(app)
+    response = client.get("/api/graph")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["name"] == "SampleOntology"
+    assert len(data["nodes"]) == 3
+    assert len(data["edges"]) == 2
+    assert data["edges"][0]["relationship"] == "is_employee_of"
