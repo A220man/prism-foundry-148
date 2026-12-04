@@ -1,0 +1,41 @@
+from fastapi import FastAPI
+
+app = FastAPI(
+    title="Prism Foundry",
+    description="Auto Ontology: Python framework for building semantic, graph-based reasoning layers over data",
+    version="0.1.0",
+)
+
+
+@app.get("/")
+async def root():
+    return {"message": "Prism Foundry API", "version": "0.1.0"}
+
+
+@app.get("/health")
+async def health():
+    return {"status": "healthy"}
+
+
+@app.get("/api/graph")
+async def get_sample_graph():
+    """Return a sample ontology graph."""
+    from prism_foundry.backend.graph import GraphNode, GraphEdge, Graph
+
+    graph = Graph(name="SampleOntology")
+
+    node1 = GraphNode(name="Person", node_type="Class")
+    node2 = GraphNode(name="Employee", node_type="Class")
+    node3 = GraphNode(name="works_at", node_type="Relationship")
+
+    graph.add_node(node1)
+    graph.add_node(node2)
+    graph.add_node(node3)
+
+    edge1 = GraphEdge(source=node1, target=node2, relationship="is_employee_of")
+    edge2 = GraphEdge(source=node1, target=node3, relationship="has_role")
+
+    graph.add_edge(edge1)
+    graph.add_edge(edge2)
+
+    return graph.to_dict()
