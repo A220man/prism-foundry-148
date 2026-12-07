@@ -1,8 +1,17 @@
 # Changelog
 
+## 1.1.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.0.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+## [0.1.1] - `{{date}}`
+### Added
+- `GET /api/graph/stats` endpoint returning graph statistics (node count, edge count, node type distribution)
+- `test_graph_stats_endpoint` test in test_api.py
 
 ## [0.1.0] - 2026-12-04
 ### Added

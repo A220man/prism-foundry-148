@@ -34,3 +34,16 @@ def test_graph_endpoint():
     assert len(data["nodes"]) == 3
     assert len(data["edges"]) == 2
     assert data["edges"][0]["relationship"] == "is_employee_of"
+
+
+def test_graph_stats_endpoint():
+    """Test the /api/graph/stats endpoint returns expected statistics."""
+    client = TestClient(app)
+    response = client.get("/api/graph/stats")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["name"] == "SampleOntology"
+    assert data["node_count"] == 3
+    assert data["edge_count"] == 2
+    assert "Class" in data["node_types"]
+    assert data["node_types"]["Class"] == 2
