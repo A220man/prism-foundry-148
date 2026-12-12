@@ -47,3 +47,6 @@ def test_graph_stats_endpoint():
     assert data["edge_count"] == 2
     assert "Class" in data["node_types"]
     assert data["node_types"]["Class"] == 2
+    assert "edge_types" in data
+    assert data["edge_types"]["is_employee_of"] == 1
+    assert data["edge_types"]["has_role"] == 1

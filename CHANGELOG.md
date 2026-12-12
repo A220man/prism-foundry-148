@@ -1,11 +1,17 @@
 # Changelog
 
-## 1.1.0 — work-in-progress checkpoint
+## 1.2.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
 
-## 1.0.0 — work-in-progress checkpoint
+## 1.1.1 — $(date +%Y-%m-%d)
+### Added
+- `edge_types` field to `GET /api/graph/stats` endpoint returning edge relationship type distribution
 
+## 1.1.0 — work-in-progress checkpoint
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.0.0 — work-in-progress checkpoint
 Partial code published for continued development. Known issues: STATUS.md.
 
 ## [0.1.1] - `{{date}}`

@@ -67,9 +67,15 @@ async def graph_stats():
         nt = node.node_type
         node_types[nt] = node_types.get(nt, 0) + 1
 
+    edge_types = {}
+    for edge in graph.edges:
+        rt = edge.relationship
+        edge_types[rt] = edge_types.get(rt, 0) + 1
+
     return {
         "name": graph.name,
         "node_count": len(graph.nodes),
         "edge_count": len(graph.edges),
         "node_types": node_types,
+        "edge_types": edge_types,
     }
