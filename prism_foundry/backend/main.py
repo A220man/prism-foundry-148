@@ -79,3 +79,26 @@ async def graph_stats():
         "node_types": node_types,
         "edge_types": edge_types,
     }
+
+@app.get("/api/graph/nodes")
+async def graph_nodes():
+    """Return the nodes of the sample ontology graph."""
+    from prism_foundry.backend.graph import GraphNode, GraphEdge, Graph
+
+    graph = Graph(name="SampleOntology")
+
+    node1 = GraphNode(name="Person", node_type="Class")
+    node2 = GraphNode(name="Employee", node_type="Class")
+    node3 = GraphNode(name="works_at", node_type="Relationship")
+
+    graph.add_node(node1)
+    graph.add_node(node2)
+    graph.add_node(node3)
+
+    edge1 = GraphEdge(source=node1, target=node2, relationship="is_employee_of")
+    edge2 = GraphEdge(source=node1, target=node3, relationship="has_role")
+
+    graph.add_edge(edge1)
+    graph.add_edge(edge2)
+
+    return {"name": graph.name, "nodes": [node.to_dict() for node in graph.nodes]}
