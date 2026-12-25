@@ -1,8 +1,16 @@
 # Changelog
 
+## 1.3.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.2.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+### Added
+- `GET /api/graph/nodes` endpoint returning the nodes of the sample ontology graph
+- `test_graph_nodes_endpoint` test in test_api.py
 
 ## 1.1.1 — $(date +%Y-%m-%d)
 ### Added
