@@ -57,6 +57,13 @@ class Graph:
     def add_edge(self, edge: GraphEdge) -> None:
         self.edges.append(edge)
 
+    def find_node_by_name(self, name: str) -> Optional[GraphNode]:
+        """Find a node by its name, returning None if not found."""
+        for node in self.nodes:
+            if node.name == name:
+                return node
+        return None
+
     def to_dict(self) -> Dict[str, Any]:
         return {
             "name": self.name,

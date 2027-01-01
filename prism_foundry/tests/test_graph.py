@@ -64,3 +64,33 @@ def test_graph_empty():
     assert result["name"] == "EmptyGraph"
     assert result["nodes"] == []
     assert result["edges"] == []
+
+def test_graph_find_node_by_name():
+    """Test that find_node_by_name can find nodes by name."""
+    from graph import GraphNode, GraphEdge, Graph
+
+    graph = Graph(name="TestGraph")
+    node1 = GraphNode(name="Person", node_type="Class")
+    node2 = GraphNode(name="Employee", node_type="Class")
+
+    graph.add_node(node1)
+    graph.add_node(node2)
+
+    # Find existing node
+    found = graph.find_node_by_name("Person")
+    assert found is not None
+    assert found.name == "Person"
+
+    # Find another existing node
+    found = graph.find_node_by_name("Employee")
+    assert found is not None
+    assert found.name == "Employee"
+
+    # Non-existent node returns None
+    found = graph.find_node_by_name("NonExistent")
+    assert found is None
+
+    # Test with empty graph
+    empty = Graph(name="EmptyGraph")
+    found = empty.find_node_by_name("Anything")
+    assert found is None
